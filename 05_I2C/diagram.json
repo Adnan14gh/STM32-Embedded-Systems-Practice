@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 29.63,
+      "left": -29.78,
+      "attrs": {}
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 311.02, "left": 357.52, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -51.2,
+      "left": 351.2,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "imu1:VCC", "nucleo:3V3.2", "red", [ "v-38.4", "h38.48", "v124.8", "h-528", "v-182.4" ] ],
+    [ "imu1:GND", "nucleo:GND.1", "black", [ "v-67.2", "h76.88", "v182.4", "h-576", "v-201.6" ] ],
+    [ "lcd1:GND", "nucleo:GND.4", "black", [ "h-441.6", "v96" ] ],
+    [ "lcd1:VCC", "nucleo:5V.2", "red", [ "h-422.4", "v240.1" ] ],
+    [ "lcd1:SDA", "nucleo:PB9", "green", [ "h-86.4", "v182.6" ] ],
+    [ "lcd1:SCL", "nucleo:PB8", "green", [ "h-115.2", "v153.9" ] ],
+    [ "imu1:SCL", "nucleo:D15", "green", [ "v0" ] ],
+    [ "imu1:SDA", "nucleo:D14", "green", [ "v-153.6", "h-28.72" ] ]
+  ],
+  "dependencies": {}
+}
