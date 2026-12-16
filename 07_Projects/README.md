@@ -11,3 +11,4 @@ Motor Vibration Monitoring and Protection System
 - Data Processing
 - Motor Protection
 - Hardware Control
+- UART, I2C, SPI, ADC, Timers, PWM.
