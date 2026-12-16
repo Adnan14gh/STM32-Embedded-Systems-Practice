@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 272.62, "left": 357.52, "attrs": {} }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "imu1:VCC", "nucleo:3V3.1", "red", [ "v-38.4", "h28.88", "v115.2", "h-499.2", "v-153.6" ] ],
+    [
+      "imu1:GND",
+      "nucleo:GND.1",
+      "black",
+      [ "v-76.8", "h67.28", "v182.4", "h-556.8", "v-182.4" ]
+    ],
+    [ "imu1:SCL", "nucleo:PB8", "green", [ "v0" ] ],
+    [ "imu1:SDA", "nucleo:PB9", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

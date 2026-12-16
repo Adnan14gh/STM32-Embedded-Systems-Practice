@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 124.2,
+      "left": -102.6,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 6, "left": 397.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 176.75,
+      "left": 307.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "btn1:1.r", "nucleo:GND.1", "green", [ "v0" ] ],
+    [ "btn1:2.r", "nucleo:PA0", "green", [ "v0" ] ],
+    [ "led1:A", "r1:2", "green", [ "v134.4" ] ],
+    [ "led1:C", "nucleo:GND.8", "black", [ "v0" ] ],
+    [ "r1:1", "nucleo:PA6", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
