@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 77.63, "left": -0.98, "attrs": {} },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "matrix1",
+      "top": -37.8,
+      "left": 55.44,
+      "attrs": { "chain": "4" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 75.5, "left": -230.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "matrix1:V+", "nucleo:5V.1", "red", [ "h38.4", "v-57.6", "h-470.4", "v105.6" ] ],
+    [ "matrix1:GND", "nucleo:GND.1", "black", [ "h57.6", "v-76.8", "h-518.4", "v-9.6" ] ],
+    [ "matrix1:DIN", "nucleo:PB5", "green", [ "h67.2", "v192" ] ],
+    [ "matrix1:CS", "nucleo:PA4", "green", [ "h48", "v412.8", "h-480", "v-67.2" ] ],
+    [ "matrix1:CLK", "nucleo:PB3", "green", [ "h28.8", "v326.4", "h-9.6" ] ],
+    [ "pot1:VCC", "nucleo:5V.2", "red", [ "v0" ] ],
+    [ "pot1:SIG", "nucleo:PA0", "green", [ "v0" ] ],
+    [ "pot1:GND", "nucleo:GND.5", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
