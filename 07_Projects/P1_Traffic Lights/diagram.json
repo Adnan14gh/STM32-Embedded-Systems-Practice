@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 29.63,
+      "left": 152.62,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 15.6, "left": 570.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 140.4,
+      "left": 570.2,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 274.8,
+      "left": 570.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 109.55,
+      "left": 480,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 215.15,
+      "left": 489.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 349.55,
+      "left": 499.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "led3:A", "r3:2", "green", [ "v38.4" ] ],
+    [ "led2:A", "r2:2", "green", [ "v38.4" ] ],
+    [ "led1:A", "r1:2", "green", [ "v57.6" ] ],
+    [ "led1:C", "nucleo:GND.8", "black", [ "v19.2", "h-153.2", "v115.2" ] ],
+    [
+      "led2:C",
+      "nucleo:GND.8",
+      "black",
+      [ "v9.6", "h-28.4", "v-57.6", "h57.6", "v-134.4", "h-192", "v182.4" ]
+    ],
+    [
+      "led3:C",
+      "nucleo:GND.8",
+      "black",
+      [ "v9.6", "h-28.4", "v-67.2", "h76.8", "v-278.4", "h-220.8", "v201.6" ]
+    ],
+    [ "r3:1", "nucleo:PA8", "green", [ "v0" ] ],
+    [ "r2:1", "nucleo:PA7", "green", [ "v0" ] ],
+    [ "r1:1", "nucleo:PA6", "green", [ "v0", "h-28.8", "v86.4" ] ]
+  ],
+  "dependencies": {}
+}

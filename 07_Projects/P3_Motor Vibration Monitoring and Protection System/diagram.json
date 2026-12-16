@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Mohammed Adnan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0.83, "left": -0.98, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -176,
+      "left": 303.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": 176.62, "left": 491.92, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 163.4, "left": 336, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "top": 240,
+      "left": 420,
+      "attrs": { "color": "red", "label": "ALARM", "flip": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "ack",
+      "top": 330,
+      "left": 360,
+      "attrs": { "color": "green", "label": "ACK" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "lcd:SDA", "nucleo:PB9", "green", [ "h-24", "v272.17", "h-36.37" ] ],
+    [ "lcd:SCL", "nucleo:PB8", "blue", [ "h-14", "v253.07", "h-46.37" ] ],
+    [ "imu:SDA", "nucleo:PB9", "green", [ "v-34.61", "h-291.97" ] ],
+    [ "imu:SCL", "nucleo:PB8", "blue", [ "v-44.21", "h-301.57" ] ],
+    [ "lcd:GND", "nucleo:GND.1", "black", [ "h-344", "v358.37", "h50.58" ] ],
+    [ "lcd:VCC", "nucleo:5V.1", "red", [ "h-329", "v334.47", "h40.38", "v4.8", "h4.8" ] ],
+    [ "imu:GND", "lcd:GND", "black", [ "v-22.78", "h75.2", "v-345", "h-331", "v42", "h5" ] ],
+    [ "imu:VCC", "lcd:VCC", "red", [ "v-15.78", "h75.6", "v-362", "h-346", "v61.5", "h10" ] ],
+    [ "relay:VCC", "nucleo:5V.3", "red", [ "h-24", "v-31.23", "h-62.77" ] ],
+    [ "relay:GND", "nucleo:GND.8", "black", [ "h-32", "v-26.83", "h-59.57", "v-4.8", "h-4.8" ] ],
+    [ "relay:IN", "nucleo:PA7", "orange", [ "h-40", "v-7.43", "h-51.57", "v-4.8", "h-4.8" ] ],
+    [ "nucleo:PA9", "alarm:A", "violet", [ "h4.8", "v4.8", "h81.57", "v57.23", "h105" ] ],
+    [ "nucleo:PB4", "ack:1.l", "cyan", [ "h4.8", "v4.8", "h73.57", "v89.43", "h38" ] ],
+    [ "alarm:C", "nucleo:GND.1", "black", [ "v138", "h-485", "v-209.63", "h50.58" ] ],
+    [ "ack:2.l", "alarm:C", "black", [ "h-15", "v58", "h100", "v-138" ] ]
+  ],
+  "dependencies": {}
+}
